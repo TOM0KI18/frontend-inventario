@@ -51,3 +51,63 @@ const prepararEdicion = (user) => {
   setForm({ id: user.id, nombreUsuario: user.nombreUsuario, password: '', rol: user.rol });
   window.scrollTo({ top: 0, behavior: 'smooth' });
 };
+return (
+  <div className="container">
+    <h2>Gestión de Usuarios</h2>
+    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', marginTop: '20px' }}>
+
+      <div className="card">
+        <h3>{form.id ? 'Editar Usuario' : 'Crear Nuevo Usuario'}</h3>
+        <form onSubmit={guardar} style={{ marginTop: '15px' }}>
+          <label style={{ fontSize: '13px', fontWeight: '600', color: 'var(--text-muted)' }}>Nombre de Usuario (Login)</label>
+          <input className="input" placeholder="Ej: juan_perez" value={form.nombreUsuario} onChange={e => setForm({...form, nombreUsuario: e.target.value})} required />
+
+          <label style={{ fontSize: '13px', fontWeight: '600', color: 'var(--text-muted)' }}>
+            Contraseña {form.id && <span style={{fontWeight: 'normal', color: 'var(--primary)'}}>(dejar en blanco para no cambiar)</span>}
+          </label>
+          <input className="input" type="password" placeholder="••••••••" value={form.password} onChange={e => setForm({...form, password: e.target.value})} required={!form.id} />
+
+          <label style={{ fontSize: '13px', fontWeight: '600', color: 'var(--text-muted)' }}>Rol del Usuario</label>
+          <select className="input" value={form.rol} onChange={e => setForm({...form, rol: e.target.value})}>
+            <option value="VENDEDOR">Vendedor</option>
+            <option value="ADMINISTRADOR">Administrador</option>
+          </select>
+
+          <button className="btn" style={{ width: '100%', marginTop: '10px' }} type="submit">
+            {form.id ? 'Guardar Cambios' : 'Registrar Usuario'}
+          </button>
+
+          {form.id && (<button type="button" className="btn btn-outline" style={{ width: '100%', marginTop: '10px' }} onClick={() => setForm({ id: null, nombreUsuario: '', password: '', rol: 'VENDEDOR' })}>Cancelar Edición</button>
+          )}
+        </form>
+      </div>
+
+      <div className="card">
+        <h3>Usuarios del Sistema</h3>
+        <table>
+          <thead><tr><th>Usuario</th><th>Rol</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody>
+            {usuarios.map(u => (
+              <tr key={u.id}>
+                <td>{u.nombreUsuario}</td>
+                <td><span className={`badge ${u.rol === 'ADMINISTRADOR' ? 'badge-success' : 'badge-danger'}`}>{u.rol}</span></td>
+                <td>
+                  {u.activo ? <span className="badge badge-success">Activo</span> : <span className="badge badge-danger">Inactivo</span>}
+                </td>
+                <td style={{ display: 'flex', gap: '8px' }}>
+                  <button type="button" className="btn btn-outline" onClick={() => prepararEdicion(u)} style={{ padding: '5px' }} title="Editar usuario">
+                    <Edit size={16}/>
+                  </button>
+                  <button type="button" className={`btn ${u.activo ? 'btn-danger' : 'btn-outline'}`} style={{ padding: '5px 10px', fontSize: '12px' }} onClick={() => cambiarEstado(u.id)}>
+                    {u.activo ? 'Inhabilitar' : 'Habilitar'}
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+);
+}
