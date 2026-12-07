@@ -11,3 +11,7 @@ export default function Usuarios() {
     password: '',
     rol: 'VENDEDOR'
   });
+
+const cargar = () => api.get('/auth/usuarios').then(res => setUsuarios(res.data));
+
+useEffect(() => {cargar();}, []);
