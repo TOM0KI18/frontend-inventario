@@ -11,3 +11,6 @@ export default function Dashboard() {
     stockBajo: 0,
     desglose: []
   });
+    useEffect(() => {
+    api.get('/ventas/resumen').then(res => setStats(res.data)).catch(console.error);
+  }, []);
